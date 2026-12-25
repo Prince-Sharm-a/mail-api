@@ -69,7 +69,9 @@ try {
     // if (!file_put_contents("leads.txt", $log, FILE_APPEND)) {
     //     throw new Exception("Failed to write log file");
     // }
-    $headers = "From: $field_email\r\n";
+    $senderEmail = getenv('MAIL_FROM');
+
+    $headers = "From: Forge Apps Contact <$senderEmail>\r\n";
     $headers .= "Reply-To: $field_email\r\n";
 
     // Send mail
