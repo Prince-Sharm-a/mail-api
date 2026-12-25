@@ -11,6 +11,18 @@ if($_SERVER['REQUEST_METHOD'] === 'OPTIONS'){
 
 header('Content-Type: application/json');
 
+$envFile = __DIR__ . '/.env';
+
+if (file_exists($envFile)) {
+    $env = parse_ini_file($envFile);
+
+    foreach ($env as $key => $value) {
+        putenv("$key=$value");
+    }
+}
+
+$mail_to = getenv('MAIL_TO');
+
 try {
 
     $input = json_decode(file_get_contents("php://input"), true);
@@ -26,10 +38,7 @@ try {
     if (empty($field_email) || empty($field_phone)) {
         throw new Exception("Phone and Email are required");
     }
-
-    $mail_to = 'princesharma4867@gmail.com';
-    // $mail_to = 'kavishrajput2000@gmail.com';
-
+    
     if (isset($_POST['from'])) {
         $subject = 'Forge Apps '.$_POST['from'].' '.(empty($field_subject) ? 'Query' : '').' Message - '.$field_first_name;
     } else {
